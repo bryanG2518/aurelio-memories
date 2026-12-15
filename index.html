@@ -104,6 +104,21 @@
   .privacy { color: var(--muted); font-size: 14.5px; margin: 16px 0 0; font-style: italic; }
   #msg { margin: 14px 0 0; color: var(--err); min-height: 1.4em; font-size: 16px; }
 
+
+  /* ---------- Language chooser ---------- */
+  #lang { text-align: center; padding: 6px 0 30px; }
+  #lang .ask { font: italic 500 clamp(22px, 5vw, 27px)/1.3 var(--head); color: var(--ink); margin: 0 auto 22px; max-width: 480px; }
+  #lang .ask span { display: block; color: var(--muted); font-size: .85em; }
+  .langbtns { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .langbtns button { max-width: 340px; }
+  .langbtns button.alt { background: var(--paper); color: var(--wine); border: 2px solid var(--wine); box-shadow: none; }
+  .langbtns button.alt:hover:not(:disabled) { background: #f8ecec; box-shadow: none; }
+  #formwrap { display: none; }
+  .photonote { margin: 4px 0 14px; padding: 13px 16px; font-size: 16px; color: #5a4d43; background: #f1e8d8; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; }
+  .photonote a { color: var(--wine); font-weight: 600; white-space: nowrap; }
+  .swap { text-align: center; margin: 22px 0 0; }
+  .swap a { color: var(--wine); font-size: 15px; text-decoration: underline; cursor: pointer; }
+
   /* ---------- Thank you ---------- */
   #thanks { display: none; text-align: center; padding: 20px 0 40px; }
   #thanks h2 { font: 700 clamp(42px, 10vw, 60px)/1.05 var(--head); color: var(--wine); margin: 0; }
@@ -116,148 +131,232 @@
 </head>
 <body>
 <main>
+  <header class="hero">
+    <div class="frame"><img src="aurelio.webp" width="480" height="596" alt="A traditional dancer in a red cape and feathered headdress, with the Virgin of Guadalupe glowing in the sky beside him and the Mexican flag behind"></div>
+    <p class="kicker" id="kicker">Family History &amp; Memories</p>
+    <h1>Aurelio</h1>
+    <p class="sub" id="sub">His story, in our words</p>
+    <div class="orn" aria-hidden="true"><i></i></div>
+  </header>
+
+  <div id="lang">
+    <p class="ask">Which language would you like to use?<span>¿En qué idioma prefieres contestar?</span></p>
+    <div class="langbtns">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" class="alt" data-lang="es">Español</button>
+    </div>
+  </div>
+
   <div id="formwrap">
-    <header class="hero">
-      <div class="frame"><img src="aurelio.webp" width="480" height="596" alt="A traditional dancer in a red cape and feathered headdress, with the Virgin of Guadalupe glowing in the sky beside him and the Mexican flag behind"></div>
-      <p class="kicker">Family History &amp; Memories</p>
-      <h1>Aurelio</h1>
-      <p class="sub">His story, in our words</p>
-      <div class="orn" aria-hidden="true"><i></i></div>
-      <p class="intro">I am putting together a family history project to save Aurelio’s life story and remember how strong he was when times got hard. Just write how you talk. Spelling and grammar do not matter, and you can skip anything you do not know.</p>
-      <p class="tip"><b>Tip:</b> On your phone, tap the microphone icon on your keyboard to speak your answers instead of typing.</p>
-    </header>
+    <p class="intro" id="intro"></p>
+    <p class="tip" id="tip"></p>
 
     <form id="f" novalidate>
       <div id="qs"></div>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="submit">
-        <button type="submit" id="go">Send my memories</button>
-        <p class="privacy">Your answers are sent privately. Only the person collecting these stories will see them.</p>
+        <button type="submit" id="go"></button>
+        <p class="privacy" id="privacy"></p>
         <p id="msg" role="alert"></p>
       </div>
     </form>
+    <p class="swap"><a id="swap" role="button" tabindex="0"></a></p>
   </div>
 
   <div id="thanks">
     <div class="orn" aria-hidden="true"><i></i></div>
-    <h2>Thank you</h2>
-    <p class="es">Gracias</p>
+    <h2 id="th"></h2>
+    <p class="es" id="th2"></p>
     <div class="orn" aria-hidden="true"><i></i></div>
-    <p class="t">Your memories of Aurelio were sent. Thank you for helping tell his story.</p>
+    <p class="t" id="tt"></p>
   </div>
 </main>
 
 <script>
 var ACCESS_KEY = "b3c42fa5-b5a4-4279-9f58-9d30bf5472af";
 
-var S = [
-  ["I", "The Basics & Timeline", [
-    ["short", "1. Your Name & How You Know Aurelio (Example: Daughter, nephew, old friend)", true],
-    ["short", "2. Where was Aurelio born and raised?"],
-    ["para", "3. What towns or cities did he live in? (List the places and rough years, if you know them)"],
-    ["para", "4. What jobs or work did he do? (What kind of work was he in, and where?)"]]],
-  ["II", "When He Was Young", [
-    ["para", "5. What hard time did Aurelio go through when he was young? (Kid, teen, or young man — roughly how old was he, and what happened?)"],
-    ["para", "6. What made that situation so hard? (Money, hard work, family trouble, moving, etc.?)"],
-    ["para", "7. How did he get through it?"]]],
-  ["III", "In the Middle of His Life", [
-    ["para", "8. What big problem or tough time did Aurelio face as a working adult?"],
-    ["para", "9. What did he have to give up or push through to take care of things?"],
-    ["para", "10. How did he act during that time? (Did he show stress, or keep it to himself?)"]]],
-  ["IV", "When He Was Older", [
-    ["para", "11. What hard thing did Aurelio deal with in his later years? (Health, losing someone, getting older, money?)"],
-    ["para", "12. How did he keep his pride and keep going?"],
-    ["para", "13. What did you learn from watching him handle it?"]]],
-  ["V", "Little Details About Him", [
-    ["para", "14. How did Aurelio look and move? (How did he walk? Any habits with his hands, hat, or posture?)"],
-    ["para", "15. What sayings, phrases, or jokes did he say all the time? (Write them just how he said them)"],
-    ["para", "16. What did he usually wear? (On a regular workday vs. church or parties)"],
-    ["para", "17. Did he have a favorite truck, tool, watch, song, or food?"],
-    ["para", "18. Describe a spot he loved to be (His kitchen, porch, garage, yard — what did it look or smell like?)"],
-    ["para", "19. Tell us one small, everyday memory with him (A car ride, eating dinner, sitting together)"],
-    ["para", "20. What made him stubborn, mad, or hard-headed?"]]],
-  ["VI", "Anything Else About His Life", [
-    ["para", "21. Is there anything else about Aurelio’s childhood, family, or life that we should know? (Any other stories, people who shaped him, or details that help tell his full story)"]]],
-  ["VII", "Photos & Other People", [
-    ["choice", "22. Do you have old photos, letters, or videos of Aurelio?"],
-    ["para", "23. Who else should we send this to? (Names of relatives or old friends who know good stories)"]]]
-];
-var CHOICES = ["Yes", "Maybe, I need to look", "No"];
+var UI = {
+  en: {
+    kicker: "Family History & Memories", sub: "His story, in our words",
+    intro: "I am putting together a family history project to save Aurelio’s life story and remember how strong he was when times got hard. Just write how you talk. Spelling and grammar do not matter, and you can skip anything you do not know.",
+    tip: "<b>Tip:</b> On your phone, tap the microphone icon on your keyboard to speak your answers instead of typing.",
+    go: "Send my memories", sending: "Sending…",
+    privacy: "Your answers are sent privately. Only the person collecting these stories will see them.",
+    need: "Please add your name and how you know Aurelio (question 1).",
+    fail: "Sorry, that did not send. Your answers are still here. Please try again in a moment.",
+    swap: "Cambiar a Español", th: "Thank you", th2: "Gracias",
+    tt: "Your memories of Aurelio were sent. Thank you for helping tell his story.",
+    photo: "Please text any photos, letters, or videos to", choices: ["Yes", "Maybe, I need to look", "No"], name: "English", title: "Aurelio — Family History & Memories"
+  },
+  es: {
+    kicker: "Historia familiar y recuerdos", sub: "Su historia, en nuestras palabras",
+    intro: "Estoy armando un proyecto de historia familiar para guardar la vida de Aurelio y recordar lo fuerte que fue cuando los tiempos se pusieron difíciles. Escribe como hablas. No importa la ortografía ni la gramática, y puedes saltarte lo que no sepas.",
+    tip: "<b>Consejo:</b> En tu celular, toca el ícono del micrófono en el teclado para decir tus respuestas en voz alta en lugar de escribirlas.",
+    go: "Enviar mis recuerdos", sending: "Enviando…",
+    privacy: "Tus respuestas se envían de forma privada. Solo la persona que reúne estas historias las verá.",
+    need: "Por favor escribe tu nombre y cómo conoces a Aurelio (pregunta 1).",
+    fail: "Perdón, no se envió. Tus respuestas siguen aquí. Por favor intenta de nuevo en un momento.",
+    swap: "Switch to English", th: "Gracias", th2: "Thank you",
+    tt: "Tus recuerdos de Aurelio fueron enviados. Gracias por ayudar a contar su historia.",
+    photo: "Por favor envía por mensaje de texto las fotos, cartas o videos al", choices: ["Sí", "Tal vez, tengo que buscar", "No"], name: "Español", title: "Aurelio — Historia familiar y recuerdos"
+  }
+};
+var CHOICES_EN = ["Yes", "Maybe, I need to look", "No"];
 
+/* Each question: [type, number, required, [en main, en hint], [es main, es hint]] */
+var S = [
+  [["I", "The Basics & Timeline"], ["I", "Lo básico y la cronología"], [
+    ["short", 1, true, ["Your Name & How You Know Aurelio", "Example: Daughter, nephew, old friend"], ["Tu nombre y cómo conoces a Aurelio", "Ejemplo: hija, sobrino, amigo de toda la vida"]],
+    ["short", 2, false, ["Where was Aurelio born and raised?", ""], ["¿Dónde nació y creció Aurelio?", ""]],
+    ["para", 3, false, ["What towns or cities did he live in?", "List the places and rough years, if you know them"], ["¿En qué pueblos o ciudades vivió?", "Anota los lugares y los años aproximados, si los sabes"]],
+    ["para", 4, false, ["What jobs or work did he do?", "What kind of work was he in, and where?"], ["¿Qué trabajos u oficios tuvo?", "¿En qué tipo de trabajo estuvo y dónde?"]]]],
+  [["II", "When He Was Young"], ["II", "Cuando era joven"], [
+    ["para", 5, false, ["What hard time did Aurelio go through when he was young?", "Kid, teen, or young man — roughly how old was he, and what happened?"], ["¿Qué momento difícil pasó Aurelio cuando era joven?", "Niño, adolescente o joven: más o menos qué edad tenía y qué pasó"]],
+    ["para", 6, false, ["What made that situation so hard?", "Money, hard work, family trouble, moving, etc.?"], ["¿Qué hizo tan difícil esa situación?", "¿Dinero, trabajo duro, problemas familiares, mudanzas, etc.?"]],
+    ["para", 7, false, ["How did he get through it?", ""], ["¿Cómo salió adelante?", ""]]]],
+  [["III", "In the Middle of His Life"], ["III", "En la mitad de su vida"], [
+    ["para", 8, false, ["What big problem or tough time did Aurelio face as a working adult?", ""], ["¿Qué problema grande o época difícil enfrentó Aurelio como adulto trabajador?", ""]],
+    ["para", 9, false, ["What did he have to give up or push through to take care of things?", ""], ["¿Qué tuvo que dejar o aguantar para sacar todo adelante?", ""]],
+    ["para", 10, false, ["How did he act during that time?", "Did he show stress, or keep it to himself?"], ["¿Cómo se portaba en esa época?", "¿Se le notaba el estrés o se lo guardaba?"]]]],
+  [["IV", "When He Was Older"], ["IV", "Cuando era mayor"], [
+    ["para", 11, false, ["What hard thing did Aurelio deal with in his later years?", "Health, losing someone, getting older, money?"], ["¿Qué cosa difícil enfrentó Aurelio en sus últimos años?", "¿Salud, perder a alguien, la edad, dinero?"]],
+    ["para", 12, false, ["How did he keep his pride and keep going?", ""], ["¿Cómo mantuvo su orgullo y siguió adelante?", ""]],
+    ["para", 13, false, ["What did you learn from watching him handle it?", ""], ["¿Qué aprendiste al verlo enfrentar todo eso?", ""]]]],
+  [["V", "Little Details About Him"], ["V", "Pequeños detalles sobre él"], [
+    ["para", 14, false, ["How did Aurelio look and move?", "How did he walk? Any habits with his hands, hat, or posture?"], ["¿Cómo se veía y cómo se movía Aurelio?", "¿Cómo caminaba? ¿Alguna maña con las manos, el sombrero o la postura?"]],
+    ["para", 15, false, ["What sayings, phrases, or jokes did he say all the time?", "Write them just how he said them"], ["¿Qué dichos, frases o chistes repetía todo el tiempo?", "Escríbelos tal como él los decía"]],
+    ["para", 16, false, ["What did he usually wear?", "On a regular workday vs. church or parties"], ["¿Qué se ponía normalmente?", "En un día de trabajo normal vs. la iglesia o las fiestas"]],
+    ["para", 17, false, ["Did he have a favorite truck, tool, watch, song, or food?", ""], ["¿Tenía una troca, herramienta, reloj, canción o comida favorita?", ""]],
+    ["para", 18, false, ["Describe a spot he loved to be", "His kitchen, porch, garage, yard — what did it look or smell like?"], ["Describe un lugar donde le gustaba estar", "Su cocina, el porche, el garaje, el patio: ¿cómo se veía o a qué olía?"]],
+    ["para", 19, false, ["Tell us one small, everyday memory with him", "A car ride, eating dinner, sitting together"], ["Cuéntanos un recuerdo pequeño y cotidiano con él", "Un paseo en carro, una cena, sentarse juntos"]],
+    ["para", 20, false, ["What made him stubborn, mad, or hard-headed?", ""], ["¿Qué lo hacía terco, enojón o cabezón?", ""]]]],
+  [["VI", "Anything Else About His Life"], ["VI", "Algo más sobre su vida"], [
+    ["para", 21, false, ["Is there anything else about Aurelio’s childhood, family, or life that we should know?", "Any other stories, people who shaped him, or details that help tell his full story"], ["¿Hay algo más sobre la niñez, la familia o la vida de Aurelio que deberíamos saber?", "Otras historias, personas que lo marcaron o detalles que ayuden a contar su historia completa"]]]],
+  [["VII", "Photos & Other People"], ["VII", "Fotos y otras personas"], [
+    ["choice", 22, false, ["Do you have old photos, letters, or videos of Aurelio?", ""], ["¿Tienes fotos, cartas o videos viejos de Aurelio?", ""]],
+    ["para", 23, false, ["Who else should we send this to?", "Names of relatives or old friends who know good stories"], ["¿A quién más deberíamos enviarle esto?", "Nombres de familiares o viejos amigos que sepan buenas historias"]]]]
+];
+
+var lang = "en";
 function el(tag, cls, text) {
   var e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
 }
+function enKey(q) {
+  var en = q[3];
+  return q[1] + ". " + en[0] + (en[1] ? " (" + en[1] + ")" : "");
+}
 
 var qs = document.getElementById("qs");
-S.forEach(function (sec) {
-  var s = document.createElement("section");
-  var sh = el("div", "sh");
-  sh.appendChild(el("span", "num", sec[0]));
-  sh.appendChild(el("h2", "", sec[1]));
-  s.appendChild(sh);
-
-  sec[2].forEach(function (q) {
-    var full = q[1];
-    var m = full.match(/^(\d+)\.\s*(.*)$/);
-    var num = m ? m[1] : "";
-    var rest = m ? m[2] : full;
-    var h = rest.match(/^(.*?)\s*\((.*)\)$/);
-    var main = h ? h[1] : rest;
-    var hint = h ? h[2] : "";
-    var id = "q" + num;
-
-    var wrap = el("div", "q");
-    var lab = el("label", "t");
-    lab.appendChild(el("span", "n", num + "."));
-    lab.appendChild(document.createTextNode(main));
-    if (q[2]) lab.appendChild(el("span", "req", "*"));
-    if (hint) lab.appendChild(el("span", "hint", hint));
-    wrap.appendChild(lab);
-
-    if (q[0] === "choice") {
-      var grp = el("div");
-      grp.setAttribute("role", "radiogroup");
-      grp.setAttribute("aria-label", full);
-      CHOICES.forEach(function (c) {
-        var o = el("label", "opt");
-        var r = document.createElement("input");
-        r.type = "radio"; r.name = id; r.value = c;
-        r.setAttribute("data-q", full);
-        o.appendChild(r);
-        o.appendChild(document.createTextNode(c));
-        grp.appendChild(o);
-      });
-      wrap.appendChild(grp);
-    } else {
-      var inp = document.createElement(q[0] === "short" ? "input" : "textarea");
-      if (q[0] === "short") inp.type = "text";
-      inp.id = id; inp.name = id;
-      inp.setAttribute("data-q", full);
-      if (q[2]) inp.setAttribute("data-req", "1");
-      inp.autocomplete = "off";
-      lab.setAttribute("for", id);
-      wrap.appendChild(inp);
-    }
-    s.appendChild(wrap);
-  });
-  qs.appendChild(s);
-});
-
 var form = document.getElementById("f");
 var go = document.getElementById("go");
 var msg = document.getElementById("msg");
 
+function render() {
+  var t = UI[lang], li = lang === "en" ? 0 : 1;
+  var keep = {};
+  form.querySelectorAll("input[type=text], textarea").forEach(function (x) { keep[x.id] = x.value; });
+  var pick = form.querySelector("input[type=radio]:checked");
+  var pickIdx = pick ? CHOICES_EN.indexOf(pick.getAttribute("data-en")) : -1;
+
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("kicker").textContent = t.kicker;
+  document.getElementById("sub").textContent = t.sub;
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("tip").innerHTML = t.tip;
+  go.textContent = t.go;
+  document.getElementById("privacy").textContent = t.privacy;
+  document.getElementById("swap").textContent = t.swap;
+  document.getElementById("th").textContent = t.th;
+  document.getElementById("th2").textContent = t.th2;
+  document.getElementById("tt").textContent = t.tt;
+  msg.textContent = "";
+
+  qs.innerHTML = "";
+  S.forEach(function (sec) {
+    var s = document.createElement("section");
+    var sh = el("div", "sh");
+    sh.appendChild(el("span", "num", sec[li][0]));
+    sh.appendChild(el("h2", "", sec[li][1]));
+    s.appendChild(sh);
+
+    sec[2].forEach(function (q) {
+      var txt = q[3 + li];
+      var id = "q" + q[1];
+      var wrap = el("div", "q");
+      var lab = el("label", "t");
+      lab.appendChild(el("span", "n", q[1] + "."));
+      lab.appendChild(document.createTextNode(txt[0]));
+      if (q[2]) lab.appendChild(el("span", "req", "*"));
+      if (txt[1]) lab.appendChild(el("span", "hint", txt[1]));
+      wrap.appendChild(lab);
+
+      if (q[0] === "choice") {
+        var grp = el("div");
+        grp.setAttribute("role", "radiogroup");
+        grp.setAttribute("aria-label", txt[0]);
+        t.choices.forEach(function (c, i) {
+          var o = el("label", "opt");
+          var r = document.createElement("input");
+          r.type = "radio"; r.name = id; r.value = c;
+          r.setAttribute("data-q", enKey(q));
+          r.setAttribute("data-en", CHOICES_EN[i]);
+          if (i === pickIdx) r.checked = true;
+          o.appendChild(r);
+          o.appendChild(document.createTextNode(c));
+          grp.appendChild(o);
+        });
+        wrap.appendChild(grp);
+        var pn = el("p", "photonote", t.photo + " ");
+        var a = el("a", "", "(707) 974-2461");
+        a.href = "sms:+17079742461";
+        pn.appendChild(a);
+        pn.appendChild(document.createTextNode("."));
+        wrap.appendChild(pn);
+      } else {
+        var inp = document.createElement(q[0] === "short" ? "input" : "textarea");
+        if (q[0] === "short") inp.type = "text";
+        inp.id = id; inp.name = id;
+        inp.setAttribute("data-q", enKey(q));
+        if (q[2]) inp.setAttribute("data-req", "1");
+        inp.autocomplete = "off";
+        if (keep[id]) inp.value = keep[id];
+        lab.setAttribute("for", id);
+        wrap.appendChild(inp);
+      }
+      s.appendChild(wrap);
+    });
+    qs.appendChild(s);
+  });
+}
+
+function choose(l) {
+  lang = l;
+  render();
+  document.getElementById("lang").style.display = "none";
+  document.getElementById("formwrap").style.display = "block";
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-lang]").forEach(function (b) {
+  b.addEventListener("click", function () { choose(b.getAttribute("data-lang")); });
+});
+var swap = document.getElementById("swap");
+function doSwap() { lang = lang === "en" ? "es" : "en"; render(); window.scrollTo(0, 0); }
+swap.addEventListener("click", doSwap);
+swap.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doSwap(); } });
+
 form.addEventListener("submit", function (e) {
   e.preventDefault();
+  var t = UI[lang];
   msg.textContent = "";
-  var data = { access_key: ACCESS_KEY, subject: "New memory of Aurelio", from_name: "Aurelio Memories" };
+  var data = { access_key: ACCESS_KEY, subject: "New memory of Aurelio", from_name: "Aurelio Memories", "Language chosen": t.name };
 
   var first = form.querySelector("[data-req]");
   if (first && !first.value.trim()) {
-    msg.textContent = "Please add your name and how you know Aurelio (question 1).";
+    msg.textContent = t.need;
     first.focus();
     first.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -267,11 +366,11 @@ form.addEventListener("submit", function (e) {
     if (v) data[x.getAttribute("data-q")] = v;
   });
   var picked = form.querySelector("input[type=radio]:checked");
-  if (picked) data[picked.getAttribute("data-q")] = picked.value;
+  if (picked) data[picked.getAttribute("data-q")] = picked.getAttribute("data-en");
   if (form.botcheck.checked) data.botcheck = true;
 
   go.disabled = true;
-  go.textContent = "Sending…";
+  go.textContent = t.sending;
   fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -285,8 +384,8 @@ form.addEventListener("submit", function (e) {
     })
     .catch(function () {
       go.disabled = false;
-      go.textContent = "Send my memories";
-      msg.textContent = "Sorry, that did not send. Your answers are still here. Please try again in a moment.";
+      go.textContent = t.go;
+      msg.textContent = t.fail;
     });
 });
 </script>
