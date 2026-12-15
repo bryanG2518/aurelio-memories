@@ -116,6 +116,7 @@
   #formwrap { display: none; }
   .photonote { margin: 4px 0 14px; padding: 13px 16px; font-size: 16px; color: #5a4d43; background: #f1e8d8; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; }
   .photonote a { color: var(--wine); font-weight: 600; white-space: nowrap; }
+  .deadline { max-width: 580px; margin: 18px auto 0; padding: 14px 18px; text-align: center; font: italic 500 21px/1.4 var(--head); color: var(--wine); background: #f8ecec; border: 1px solid #e6cfd2; border-radius: 12px; }
   .swap { text-align: center; margin: 22px 0 0; }
   .swap a { color: var(--wine); font-size: 15px; text-decoration: underline; cursor: pointer; }
 
@@ -149,6 +150,7 @@
 
   <div id="formwrap">
     <p class="intro" id="intro"></p>
+    <p class="deadline" id="deadline"></p>
     <p class="tip" id="tip"></p>
 
     <form id="f" novalidate>
@@ -179,6 +181,7 @@ var UI = {
   en: {
     kicker: "Family History & Memories", sub: "His story, in our words",
     intro: "I am putting together a family history project to save Aurelio’s life story and remember how strong he was when times got hard. Just write how you talk. Spelling and grammar do not matter, and you can skip anything you do not know.",
+    deadline: "If you can send your answers by this Friday, it would mean a lot to me. I have a surprise planned for the family, and I want to make something very special.",
     tip: "<b>Tip:</b> On your phone, tap the microphone icon on your keyboard to speak your answers instead of typing.",
     go: "Send my memories", sending: "Sending…",
     privacy: "Your answers are sent privately. Only the person collecting these stories will see them.",
@@ -191,6 +194,7 @@ var UI = {
   es: {
     kicker: "Historia familiar y recuerdos", sub: "Su historia, en nuestras palabras",
     intro: "Estoy armando un proyecto de historia familiar para guardar la vida de Aurelio y recordar lo fuerte que fue cuando los tiempos se pusieron difíciles. Escribe como hablas. No importa la ortografía ni la gramática, y puedes saltarte lo que no sepas.",
+    deadline: "Si puedes enviar tus respuestas para este viernes, te lo voy a agradecer mucho. Tengo una sorpresa para la familia y quiero hacer algo muy especial.",
     tip: "<b>Consejo:</b> En tu celular, toca el ícono del micrófono en el teclado para decir tus respuestas en voz alta en lugar de escribirlas.",
     go: "Enviar mis recuerdos", sending: "Enviando…",
     privacy: "Tus respuestas se envían de forma privada. Solo la persona que reúne estas historias las verá.",
@@ -266,6 +270,7 @@ function render() {
   document.getElementById("kicker").textContent = t.kicker;
   document.getElementById("sub").textContent = t.sub;
   document.getElementById("intro").textContent = t.intro;
+  document.getElementById("deadline").textContent = t.deadline;
   document.getElementById("tip").innerHTML = t.tip;
   go.textContent = t.go;
   document.getElementById("privacy").textContent = t.privacy;
