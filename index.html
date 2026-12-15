@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelio — Family History &amp; Memories</title>
+<meta name="description" content="Help us save Aurelio's life story. Share your memories in your own words.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Aurelio — Family History &amp; Memories">
+<meta property="og:description" content="Help us save Aurelio's life story. Share your memories in your own words.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bryang2518.github.io/aurelio-memories/aurelio.webp">
+<meta name="theme-color" content="#f6f0e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f0e6;
+    --paper: #fffdf9;
+    --ink: #2a2320;
+    --muted: #7a6e63;
+    --line: #e4d9c8;
+    --wine: #6e1f2b;
+    --wine-dark: #55161f;
+    --gold: #a8842f;
+    --err: #a4262c;
+    --head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --body: "Lora", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); font: 18px/1.65 var(--body);
+    background:
+      radial-gradient(1200px 500px at 50% -120px, #fbf7ef 0%, rgba(251,247,239,0) 70%),
+      var(--bg);
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 0 20px 90px; }
+
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: 44px 0 8px; }
+  .frame {
+    width: min(300px, 74vw); aspect-ratio: 480 / 596; margin: 0 auto 30px; position: relative;
+    border-radius: 150px 150px 10px 10px; padding: 7px;
+    background: linear-gradient(160deg, #c9a24a, #8a6a22 55%, #c9a24a);
+    box-shadow: 0 18px 40px rgba(60, 30, 20, .22), 0 2px 6px rgba(60, 30, 20, .18);
+  }
+  .frame img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+    border-radius: 143px 143px 4px 4px; background: #d9cdb8;
+  }
+  .kicker { font: 600 13px/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  h1 { font: 700 clamp(46px, 11vw, 68px)/1 var(--head); margin: 0; letter-spacing: .01em; color: var(--wine); }
+  .sub { font: italic 500 clamp(22px, 5vw, 28px)/1.2 var(--head); margin: 8px 0 0; color: var(--ink); }
+  .orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 26px auto 22px; color: var(--gold); }
+  .orn::before, .orn::after { content: ""; height: 1px; width: 70px; background: linear-gradient(90deg, rgba(168,132,47,0), var(--gold)); }
+  .orn::after { transform: scaleX(-1); }
+  .orn i { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); display: block; }
+  .intro { max-width: 580px; margin: 0 auto; color: #4a3f37; font-size: 18.5px; }
+  .tip {
+    max-width: 580px; margin: 22px auto 0; padding: 14px 18px; text-align: left; font-size: 16px;
+    color: #5a4d43; background: #f1e8d8; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;
+  }
+  .tip b { color: var(--wine); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  form { margin-top: 38px; }
+  section {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px 22px 8px; margin: 0 0 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 6px 20px rgba(80, 50, 30, .05);
+  }
+  .sh { display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .sh .num { font: 600 22px/1 var(--head); color: var(--gold); min-width: 30px; }
+  .sh h2 { font: 700 24px/1.15 var(--head); margin: 0; color: var(--wine); letter-spacing: .01em; }
+  .q { padding: 20px 0 6px; }
+  .q + .q { border-top: 1px dashed var(--line); }
+  .q label.t { display: block; font-weight: 600; font-size: 18px; line-height: 1.45; margin-bottom: 10px; }
+  .q .n { color: var(--gold); font-family: var(--head); font-weight: 700; font-size: 20px; margin-right: 8px; }
+  .q .hint { display: block; font-weight: 400; font-style: italic; font-size: 15.5px; color: var(--muted); margin-top: 3px; }
+  .req { color: var(--err); margin-left: 4px; }
+  textarea, input[type=text] {
+    width: 100%; font: 17px/1.55 var(--body); color: var(--ink); background: #fdfaf4;
+    border: 1px solid #d8cbb6; border-radius: 10px; padding: 13px 14px; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  textarea::placeholder, input::placeholder { color: #b3a692; }
+  textarea:focus, input[type=text]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(168,132,47,.22); background: #fff; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid #d8cbb6; border-radius: 10px; margin-bottom: 9px; background: #fdfaf4; cursor: pointer; font-size: 17px; }
+  .opt:has(input:checked) { border-color: var(--wine); background: #f8ecec; }
+  .opt input { width: 20px; height: 20px; accent-color: var(--wine); margin: 0; }
+  .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+
+  /* ---------- Submit ---------- */
+  .submit { text-align: center; padding-top: 6px; }
+  button {
+    width: 100%; max-width: 420px; font: 600 19px/1 var(--head); letter-spacing: .08em; text-transform: uppercase;
+    color: #fff; background: linear-gradient(180deg, var(--wine), var(--wine-dark)); border: 0; border-radius: 999px;
+    padding: 19px 24px; cursor: pointer; box-shadow: 0 8px 18px rgba(110, 31, 43, .28); transition: transform .12s, box-shadow .12s;
+  }
+  button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(110, 31, 43, .34); }
+  button:disabled { opacity: .65; cursor: default; }
+  .privacy { color: var(--muted); font-size: 14.5px; margin: 16px 0 0; font-style: italic; }
+  #msg { margin: 14px 0 0; color: var(--err); min-height: 1.4em; font-size: 16px; }
+
+  /* ---------- Thank you ---------- */
+  #thanks { display: none; text-align: center; padding: 20px 0 40px; }
+  #thanks h2 { font: 700 clamp(42px, 10vw, 60px)/1.05 var(--head); color: var(--wine); margin: 0; }
+  #thanks .es { font: italic 500 30px/1.2 var(--head); color: var(--gold); margin: 6px 0 0; }
+  #thanks p.t { max-width: 480px; margin: 0 auto; }
+
+  @media (min-width: 640px) { section { padding: 30px 34px 10px; } .hero { padding-top: 60px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="formwrap">
+    <header class="hero">
+      <div class="frame"><img src="aurelio.webp" width="480" height="596" alt="A traditional dancer in a red cape and feathered headdress, with the Virgin of Guadalupe glowing in the sky beside him and the Mexican flag behind"></div>
+      <p class="kicker">Family History &amp; Memories</p>
+      <h1>Aurelio</h1>
+      <p class="sub">His story, in our words</p>
+      <div class="orn" aria-hidden="true"><i></i></div>
+      <p class="intro">I am putting together a family history project to save Aurelio’s life story and remember how strong he was when times got hard. Just write how you talk. Spelling and grammar do not matter, and you can skip anything you do not know.</p>
+      <p class="tip"><b>Tip:</b> On your phone, tap the microphone icon on your keyboard to speak your answers instead of typing.</p>
+    </header>
+
+    <form id="f" novalidate>
+      <div id="qs"></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="submit">
+        <button type="submit" id="go">Send my memories</button>
+        <p class="privacy">Your answers are sent privately. Only the person collecting these stories will see them.</p>
+        <p id="msg" role="alert"></p>
+      </div>
+    </form>
+  </div>
+
+  <div id="thanks">
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <h2>Thank you</h2>
+    <p class="es">Gracias</p>
+    <div class="orn" aria-hidden="true"><i></i></div>
+    <p class="t">Your memories of Aurelio were sent. Thank you for helping tell his story.</p>
+  </div>
+</main>
+
+<script>
+var ACCESS_KEY = "b3c42fa5-b5a4-4279-9f58-9d30bf5472af";
+
+var S = [
+  ["I", "The Basics & Timeline", [
+    ["short", "1. Your Name & How You Know Aurelio (Example: Daughter, nephew, old friend)", true],
+    ["short", "2. Where was Aurelio born and raised?"],
+    ["para", "3. What towns or cities did he live in? (List the places and rough years, if you know them)"],
+    ["para", "4. What jobs or work did he do? (What kind of work was he in, and where?)"]]],
+  ["II", "When He Was Young", [
+    ["para", "5. What hard time did Aurelio go through when he was young? (Kid, teen, or young man — roughly how old was he, and what happened?)"],
+    ["para", "6. What made that situation so hard? (Money, hard work, family trouble, moving, etc.?)"],
+    ["para", "7. How did he get through it?"]]],
+  ["III", "In the Middle of His Life", [
+    ["para", "8. What big problem or tough time did Aurelio face as a working adult?"],
+    ["para", "9. What did he have to give up or push through to take care of things?"],
+    ["para", "10. How did he act during that time? (Did he show stress, or keep it to himself?)"]]],
+  ["IV", "When He Was Older", [
+    ["para", "11. What hard thing did Aurelio deal with in his later years? (Health, losing someone, getting older, money?)"],
+    ["para", "12. How did he keep his pride and keep going?"],
+    ["para", "13. What did you learn from watching him handle it?"]]],
+  ["V", "Little Details About Him", [
+    ["para", "14. How did Aurelio look and move? (How did he walk? Any habits with his hands, hat, or posture?)"],
+    ["para", "15. What sayings, phrases, or jokes did he say all the time? (Write them just how he said them)"],
+    ["para", "16. What did he usually wear? (On a regular workday vs. church or parties)"],
+    ["para", "17. Did he have a favorite truck, tool, watch, song, or food?"],
+    ["para", "18. Describe a spot he loved to be (His kitchen, porch, garage, yard — what did it look or smell like?)"],
+    ["para", "19. Tell us one small, everyday memory with him (A car ride, eating dinner, sitting together)"],
+    ["para", "20. What made him stubborn, mad, or hard-headed?"]]],
+  ["VI", "Anything Else About His Life", [
+    ["para", "21. Is there anything else about Aurelio’s childhood, family, or life that we should know? (Any other stories, people who shaped him, or details that help tell his full story)"]]],
+  ["VII", "Photos & Other People", [
+    ["choice", "22. Do you have old photos, letters, or videos of Aurelio?"],
+    ["para", "23. Who else should we send this to? (Names of relatives or old friends who know good stories)"]]]
+];
+var CHOICES = ["Yes", "Maybe, I need to look", "No"];
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+var qs = document.getElementById("qs");
+S.forEach(function (sec) {
+  var s = document.createElement("section");
+  var sh = el("div", "sh");
+  sh.appendChild(el("span", "num", sec[0]));
+  sh.appendChild(el("h2", "", sec[1]));
+  s.appendChild(sh);
+
+  sec[2].forEach(function (q) {
+    var full = q[1];
+    var m = full.match(/^(\d+)\.\s*(.*)$/);
+    var num = m ? m[1] : "";
+    var rest = m ? m[2] : full;
+    var h = rest.match(/^(.*?)\s*\((.*)\)$/);
+    var main = h ? h[1] : rest;
+    var hint = h ? h[2] : "";
+    var id = "q" + num;
+
+    var wrap = el("div", "q");
+    var lab = el("label", "t");
+    lab.appendChild(el("span", "n", num + "."));
+    lab.appendChild(document.createTextNode(main));
+    if (q[2]) lab.appendChild(el("span", "req", "*"));
+    if (hint) lab.appendChild(el("span", "hint", hint));
+    wrap.appendChild(lab);
+
+    if (q[0] === "choice") {
+      var grp = el("div");
+      grp.setAttribute("role", "radiogroup");
+      grp.setAttribute("aria-label", full);
+      CHOICES.forEach(function (c) {
+        var o = el("label", "opt");
+        var r = document.createElement("input");
+        r.type = "radio"; r.name = id; r.value = c;
+        r.setAttribute("data-q", full);
+        o.appendChild(r);
+        o.appendChild(document.createTextNode(c));
+        grp.appendChild(o);
+      });
+      wrap.appendChild(grp);
+    } else {
+      var inp = document.createElement(q[0] === "short" ? "input" : "textarea");
+      if (q[0] === "short") inp.type = "text";
+      inp.id = id; inp.name = id;
+      inp.setAttribute("data-q", full);
+      if (q[2]) inp.setAttribute("data-req", "1");
+      inp.autocomplete = "off";
+      lab.setAttribute("for", id);
+      wrap.appendChild(inp);
+    }
+    s.appendChild(wrap);
+  });
+  qs.appendChild(s);
+});
+
+var form = document.getElementById("f");
+var go = document.getElementById("go");
+var msg = document.getElementById("msg");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  msg.textContent = "";
+  var data = { access_key: ACCESS_KEY, subject: "New memory of Aurelio", from_name: "Aurelio Memories" };
+
+  var first = form.querySelector("[data-req]");
+  if (first && !first.value.trim()) {
+    msg.textContent = "Please add your name and how you know Aurelio (question 1).";
+    first.focus();
+    first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  form.querySelectorAll("input[type=text], textarea").forEach(function (x) {
+    var v = x.value.trim();
+    if (v) data[x.getAttribute("data-q")] = v;
+  });
+  var picked = form.querySelector("input[type=radio]:checked");
+  if (picked) data[picked.getAttribute("data-q")] = picked.value;
+  if (form.botcheck.checked) data.botcheck = true;
+
+  go.disabled = true;
+  go.textContent = "Sending…";
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(data)
+  }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
+    .then(function (res) {
+      if (!res.ok) throw new Error((res.j && res.j.message) || "Could not send");
+      document.getElementById("formwrap").style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      window.scrollTo(0, 0);
+    })
+    .catch(function () {
+      go.disabled = false;
+      go.textContent = "Send my memories";
+      msg.textContent = "Sorry, that did not send. Your answers are still here. Please try again in a moment.";
+    });
+});
+</script>
+</body>
+</html>
